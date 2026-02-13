@@ -1,0 +1,10 @@
+[project]
+name = "transaction-ml-service"
+version = "0.1.0"
+description = "ML service for transaction classification and normalization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fasttext-wheel>=0.9.2",
+    "numpy==1.26.4",
+]
