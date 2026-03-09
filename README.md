@@ -68,7 +68,7 @@ Interactive documentation available at `http://localhost:8000/docs`.
 
 ```json
 // Request
-{ "name_label": "mercadona" }
+{ "nameLabel": "mercadona" }
 
 // Response
 {
@@ -81,12 +81,16 @@ Interactive documentation available at `http://localhost:8000/docs`.
 **`POST /models/name`**
 
 ```json
+// Request
 {
   "data": [
     { "text": "mercadona cizur", "labels": { "name": "mercadona", "place": "cizur" } },
     { "text": "telpark",         "labels": { "name": "telpark" } }
   ]
 }
+
+// Response
+{ "samplesCount": 2 }
 ```
 
 ### Train category model
@@ -94,12 +98,16 @@ Interactive documentation available at `http://localhost:8000/docs`.
 **`POST /models/category`**
 
 ```json
+// Request
 {
   "data": [
     { "name": "mercadona", "label": "supermercados" },
     { "name": "telpark",   "label": "parking" }
   ]
 }
+
+// Response
+{ "samplesCount": 2 }
 ```
 
 ### Health check

@@ -1,11 +1,13 @@
 from typing import Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class TrainingNameLabels(BaseModel):
-    name: str = Field(..., min_length=1, description="Normalized name label (required)")
-    place: Optional[str] = Field(None, min_length=1, description="Normalized place label (optional)")
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = Field(..., alias="name", min_length=1, description="Normalized name label (required)")
+    place: Optional[str] = Field(None, alias="place", min_length=1, description="Normalized place label (optional)")
 
     @field_validator('name', 'place')
     def validate_labels(cls, v):
@@ -16,8 +18,10 @@ class TrainingNameLabels(BaseModel):
 
 
 class TrainingNameItem(BaseModel):
-    text: str = Field(..., min_length=1, description="Transaction text to be normalized")
-    labels: TrainingNameLabels = Field(..., description="Labels for normalization")
+    model_config = ConfigDict(populate_by_name=True)
+
+    text: str = Field(..., alias="text", min_length=1, description="Transaction text to be normalized")
+    labels: TrainingNameLabels = Field(..., alias="labels", description="Labels for normalization")
 
     @field_validator('text')
     def text_must_not_be_empty(cls, v):
@@ -27,7 +31,9 @@ class TrainingNameItem(BaseModel):
 
 
 class TrainName(BaseModel):
-    data: list[TrainingNameItem] = Field(..., description="Training data items")
+    model_config = ConfigDict(populate_by_name=True)
+
+    data: list[TrainingNameItem] = Field(..., alias="data", description="Training data items")
 
     @field_validator('data')
     def data_must_not_be_empty(cls, v):
@@ -37,8 +43,10 @@ class TrainName(BaseModel):
         return v
 
 class TrainCategoryItem(BaseModel):
-    name: str = Field(..., min_length=1, description="Transaction text to be categorized")
-    label: str = Field(..., min_length=1, description="Label for category")
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = Field(..., alias="name", min_length=1, description="Transaction text to be categorized")
+    label: str = Field(..., alias="label", min_length=1, description="Label for category")
 
     @field_validator('name')
     def name_must_not_be_empty(cls, v):
@@ -53,4 +61,6 @@ class TrainCategoryItem(BaseModel):
         return v.strip()
 
 class TrainCategory(BaseModel):
-    data: list[TrainCategoryItem] = Field(..., description="Training data items")
+    model_config = ConfigDict(populate_by_name=True)
+
+    data: list[TrainCategoryItem] = Field(..., alias="data", description="Training data items")

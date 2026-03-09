@@ -46,5 +46,5 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
     return JSONResponse(
         status_code=status.HTTP_400_BAD_REQUEST,
-        content=ErrorResponse(errors=errors).model_dump()
+        content=ErrorResponse(errors=errors).model_dump(by_alias=True)
     )

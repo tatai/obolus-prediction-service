@@ -1,8 +1,10 @@
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class NamePrediction(BaseModel):
-    text: str = Field(..., min_length=1, description="Transaction description text")
+    model_config = ConfigDict(populate_by_name=True)
+
+    text: str = Field(..., alias="text", min_length=1, description="Transaction description text")
 
     @field_validator('text')
     def text_must_not_be_empty(cls, v):
@@ -12,7 +14,9 @@ class NamePrediction(BaseModel):
 
 
 class CategoryPrediction(BaseModel):
-    name_label: str = Field(..., min_length=1, description="Name label of the normalized transaction")
+    model_config = ConfigDict(populate_by_name=True)
+
+    name_label: str = Field(..., alias="nameLabel", min_length=1, description="Name label of the normalized transaction")
 
     @field_validator('name_label')
     def name_label_must_not_be_empty(cls, v):
