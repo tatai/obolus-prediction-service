@@ -4,7 +4,7 @@ from datetime import datetime
 import fasttext
 
 from config.settings import BASE_DIR, CATEGORIZATION_MODEL_PATH
-from core.model_loader import model_loader
+from core.category_predictor import category_predictor
 from core.training.input import CategoryTrainingInput
 
 logger = logging.getLogger(__name__)
@@ -56,6 +56,6 @@ def train_category_model(inputs: list[CategoryTrainingInput]) -> int:
     model.save_model(str(CATEGORIZATION_MODEL_PATH))
     logger.info(f"Model saved at: {CATEGORIZATION_MODEL_PATH}")
 
-    model_loader.reload_category_model()
+    category_predictor.reload()
 
     return num_samples

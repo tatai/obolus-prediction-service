@@ -4,7 +4,8 @@ from application.controller.transaction.request import NamePrediction as NamePre
     CategoryPrediction as CategoryPredictionRequest
 from application.controller.transaction.response import NamePrediction as NamePredictionResponse, LabelConfidence, \
     CategoryPrediction as CategoryPredictionResponse
-from core.prediction.predictor import predict_name, predict_category
+from core.name_predictor import name_predictor
+from core.category_predictor import category_predictor
 
 router = APIRouter(tags=["transactions"])
 
@@ -17,7 +18,7 @@ router = APIRouter(tags=["transactions"])
     description="Predict normalized name and place for a transaction text"
 )
 async def name_predict(request: NamePredictionRequest) -> NamePredictionResponse:
-    predictions = predict_name(request.text)
+    predictions = name_predictor.predict(request.text)
 
     return NamePredictionResponse(
         names=[LabelConfidence(label=name.label, confidence=name.confidence) for name in predictions.names],
@@ -33,7 +34,7 @@ async def name_predict(request: NamePredictionRequest) -> NamePredictionResponse
     description="Predict a category for a normalized transaction name"
 )
 async def category_predict(request: CategoryPredictionRequest) -> CategoryPredictionResponse:
-    predictions = predict_category(request.name_label)
+    predictions = category_predictor.predict(request.name_label)
 
     return CategoryPredictionResponse(
         categories=[LabelConfidence(label=category.label, confidence=category.confidence)

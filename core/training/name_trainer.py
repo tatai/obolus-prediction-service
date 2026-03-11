@@ -4,7 +4,7 @@ from datetime import datetime
 import fasttext
 
 from config.settings import NORMALIZATION_MODEL_PATH, BASE_DIR
-from core.model_loader import model_loader
+from core.name_predictor import name_predictor
 from core.training.input import NameTrainingInput
 
 logger = logging.getLogger(__name__)
@@ -62,6 +62,6 @@ def train_name_model(inputs: list[NameTrainingInput]) -> int:
     model.save_model(str(NORMALIZATION_MODEL_PATH))
     logger.info(f"Model saved at: {NORMALIZATION_MODEL_PATH}")
 
-    model_loader.reload_name_model()
+    name_predictor.reload()
 
     return num_samples
