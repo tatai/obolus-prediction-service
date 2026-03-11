@@ -24,11 +24,6 @@ class CategoryPredictor:
         self._model = fasttext.load_model(str(CATEGORIZATION_MODEL_PATH))
         logger.info("Category model loaded successfully")
 
-    def reload(self):
-        logger.info("Reloading category model...")
-        self._load()
-        logger.info("Category model reloaded successfully")
-
     def predict(self, name: str) -> CategoryPrediction:
         if self._model is None:
             return CategoryPrediction(categories=[])

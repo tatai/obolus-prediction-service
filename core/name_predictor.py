@@ -24,11 +24,6 @@ class NamePredictor:
         self._model = fasttext.load_model(str(NORMALIZATION_MODEL_PATH))
         logger.info("Name model loaded successfully")
 
-    def reload(self):
-        logger.info("Reloading name model...")
-        self._load()
-        logger.info("Name model reloaded successfully")
-
     def predict(self, text: str) -> NamePrediction:
         if self._model is None:
             return NamePrediction(names=[], places=[])
