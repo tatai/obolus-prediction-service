@@ -1,10 +1,12 @@
 import logging
+from datetime import datetime
 from pathlib import Path
 
 import fasttext
 
-from config.settings import NORMALIZATION_MODEL_PATH
+from config.settings import BASE_DIR, NORMALIZATION_MODEL_PATH
 from core.models import Label, NamePrediction
+from core.training.input import NameTrainingInput
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +47,31 @@ class NamePredictor:
         ]
 
         return NamePrediction(names=names, places=places)
+
+    def train(self, inputs: list[NameTrainingInput]) -> int:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        training_file = BASE_DIR / "training" / "data" / f"training_name_{timestamp}.txt"
+        training_file.parent.mkdir(parents=True, exist_ok=True)
+
+        count = 0
+        with open(training_file, "w", encoding="utf-8") as f:
+            for item in inputs:
+                parts = [f"__label__name_{item.labels.name}"]
+                if item.labels.place:
+                    parts.append(f"__label__place_{item.labels.place}")
+                parts.append(item.text)
+                f.write(" ".join(parts) + "\n")
+                count += 1
+
+        model = fasttext.train_supervised(
+            input=str(training_file),
+            lr=0.1, epoch=300, wordNgrams=2, loss="ova",
+            dim=50, ws=3, minCount=1, minn=0, maxn=0, verbose=2,
+        )
+        NORMALIZATION_MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        model.save_model(str(NORMALIZATION_MODEL_PATH))
+        self._load()
+        return count
 
 
 name_predictor = NamePredictor()
