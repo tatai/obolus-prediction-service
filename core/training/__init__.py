@@ -1,4 +1,3 @@
-from core.training.input import NameTrainingInput
-from core.training.name_trainer import train_name_model
+from core.training.input import NameTrainingInput, NameTrainingLabels, CategoryTrainingInput
 
-__all__ = ['train_name_model', 'NameTrainingInput']
+__all__ = ['NameTrainingInput', 'NameTrainingLabels', 'CategoryTrainingInput']

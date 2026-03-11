@@ -2,9 +2,9 @@ from fastapi import APIRouter, status
 
 from application.controller.model.request import TrainName as TrainNameRequest, TrainCategory as TrainCategoryRequest
 from application.controller.model.response import TrainName as TrainNameResponse, TrainCategory as TrainCategoryResponse
-from core.training import train_name_model, NameTrainingInput
-from core.training.category_trainer import train_category_model
-from core.training.input import NameTrainingLabels, CategoryTrainingInput
+from core.name_predictor import name_predictor
+from core.category_predictor import category_predictor
+from core.training.input import NameTrainingInput, NameTrainingLabels, CategoryTrainingInput
 
 router = APIRouter(tags=["models"])
 
@@ -21,7 +21,7 @@ async def train_normalization(request: TrainNameRequest) -> TrainNameResponse:
         NameTrainingInput(text=item.text, labels=NameTrainingLabels(name=item.labels.name, place=item.labels.place))
         for item in request.data]
 
-    return TrainNameResponse(samples_count=train_name_model(training_data))
+    return TrainNameResponse(samples_count=name_predictor.train(training_data))
 
 
 @router.post(
@@ -34,4 +34,4 @@ async def train_normalization(request: TrainNameRequest) -> TrainNameResponse:
 async def train_normalization(request: TrainCategoryRequest) -> TrainCategoryResponse:
     training_data = [CategoryTrainingInput(name=item.name, label=item.label) for item in request.data]
 
-    return TrainCategoryResponse(samples_count=train_category_model(training_data))
+    return TrainCategoryResponse(samples_count=category_predictor.train(training_data))
