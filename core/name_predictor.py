@@ -31,12 +31,12 @@ class NamePredictor:
         labels, confidences = self._model.predict(text, k=5)
 
         names = [
-            Label(label=label.replace("__label__name_", ""), confidence=confidence)
+            Label(label=label.replace("__label__name_", ""), confidence=min(float(confidence), 1.0))
             for label, confidence in zip(labels, confidences)
             if label.startswith("__label__name_")
         ]
         places = [
-            Label(label=label.replace("__label__place_", ""), confidence=confidence)
+            Label(label=label.replace("__label__place_", ""), confidence=min(float(confidence), 1.0))
             for label, confidence in zip(labels, confidences)
             if label.startswith("__label__place_")
         ]

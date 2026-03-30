@@ -31,7 +31,7 @@ class CategoryPredictor:
         labels, confidences = self._model.predict(name, k=3)
 
         categories = [
-            Label(label=label.replace("__label__", ""), confidence=confidence)
+            Label(label=label.replace("__label__", ""), confidence=min(float(confidence), 1.0))
             for label, confidence in zip(labels, confidences)
         ]
 
